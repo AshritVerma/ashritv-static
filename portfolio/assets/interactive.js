@@ -543,11 +543,27 @@ window.classicDemos.arm = function (el) {
     .cl-social .cs-chat .cs-draft { border:1px dashed var(--pf-accent); }
     .cl-social .cs-switch { cursor:pointer; display:flex; align-items:center; gap:.6rem; min-height:44px; }
     .cl-social .cs-switch input { cursor:pointer; accent-color:var(--pf-accent); width:1.15rem; height:1.15rem; margin:0; }
+    .cl-social .cs-two { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:0; background:var(--rule); border:1px solid var(--rule); text-align:left; }
+    .cl-social .cs-two div { background:var(--bg); padding:.6rem .75rem; }
+    .cl-social .cs-two dt { font-size:.8rem; line-height:1.3; color:var(--muted); margin-bottom:.2rem; }
+    .cl-social .cs-two dd { margin:0; font-weight:700; line-height:1.3; font-variant-numeric:tabular-nums; }
+    .cl-social .cs-rules button { text-align:left; padding:.7rem .8rem; }
+    .cl-social .cs-name { display:block; font-weight:700; margin-bottom:.35rem; }
+    .cl-social .cs-pair { display:flex; flex-wrap:wrap; gap:.15rem .9rem; font-size:.86rem; color:var(--muted); }
+    .cl-social .cs-pair b { color:var(--fg); font-variant-numeric:tabular-nums; }
+    .cl-social .cs-party > div { align-content:start; }
+    .cl-social .cs-party .cs-chat { min-height:8rem; max-height:23rem; overflow-y:auto; padding-right:.35rem; overscroll-behavior:contain; }
+    .cl-social .cs-party .cs-chat:focus-visible { outline:2px solid var(--pf-accent); outline-offset:4px; }
+    .cl-social .cs-chat em { display:block; margin-top:.3rem; font-size:.8rem; font-style:normal; line-height:1.35; color:var(--muted); }
+    .cl-social .cs-chat .cs-ai { border-left:2px solid var(--pf-accent); }
     @container (max-width:650px) {
       .cl-social .cs-grid { grid-template-columns:1fr; }
       .cl-social .cs-grid svg { max-width:17rem; }
       .cl-social button { padding:.5rem .15rem; font-size:.82rem; }
       .cl-social .cs-jibo { max-height:9rem; }
+      .cl-social .cs-rules { grid-auto-flow:row; }
+      .cl-social .cs-rules button { padding:.6rem .75rem; font-size:.9rem; }
+      .cl-social .cs-party .cs-chat { max-height:19rem; }
     }
     @media (prefers-reduced-motion:no-preference) {
       body:not(.motion-off) .cl-social .cs-arc { animation:cs-draw 720ms ease both; }
@@ -646,10 +662,13 @@ window.classicDemos.arm = function (el) {
     });
   };
 
+  // A nod and staying quiet are logged separately: Gadfly can nod at a story and
+  // still ask for the floor. Counts and outcomes are from the scripted story runs
+  // (three per rule with a nod; the nod is a logged choice, not a motion anyone watched).
   demos['gadfly-jibo'] = el => {
     const get = setup(el,'When is a nod enough?',
-      'Choose a rule to replay a scripted story. The counts show how many logged runs ended without Gadfly speaking, across all three stories. Whether anyone felt heard is still an open question.',
-      `<div class="cs-menu"></div><div class="cs-grid"><div class="cs-center cs-robot"></div>
+      'Choose a rule to replay a scripted story. A nod and staying quiet are counted separately, because Gadfly can nod at a story and still ask for the floor. The counts are logged runs across all three stories. Whether anyone felt heard is still an open question.',
+      `<div class="cs-menu cs-rules"></div><div class="cs-grid"><div class="cs-center cs-robot"></div>
        <div><div class="cs-chart"><label>Story <select><option>Maya</option><option>Theo</option><option>Jordan</option></select></label>
        <button type="button">Replay</button></div><div class="cs-line"></div><div class="cs-answer" role="status"></div></div></div>
        <div class="cs-note"></div>`);
@@ -658,37 +677,38 @@ window.classicDemos.arm = function (el) {
       'Theo begins his story with “This is kind of personal.”',
       'Jordan describes a fake video his uncle shared. He gets to the personal part later.'
     ];
+    // [nodded, spoke, what happened], one row per story, one entry per rule. A string in the first slot is shown as is.
     const results = [
-      ['Gadfly challenged the story.', 'Gadfly treated “a mercy” as an argument and asked to speak.', 'The rule caught the disclosure and turned the question into a nod.'],
-      ['Gadfly treated the story as a point to question.', 'The model chose a nod at every sentence.', 'The rule had the same outcome as the optional nod here.'],
-      ['Gadfly challenged the opening claim.', 'Gadfly asked to speak before Jordan got to the personal part.', 'The rule caught the disclosure too late to cancel the earlier request.']
+      [[0,1,'Gadfly challenged the story.'], [1,1,'Gadfly nodded at her first sentence. Then it treated “a mercy” as an argument and asked to speak.'], [1,0,'The rule caught the disclosure and turned the question into a nod.']],
+      [[0,1,'Gadfly treated the story as a point to question.'], [1,0,'The model chose a nod at every sentence.'], [1,0,'The rule had the same outcome as the optional nod here.']],
+      [[0,1,'Gadfly challenged the opening claim.'], ['In 2 of 3 runs',1,'Gadfly asked to speak before Jordan got to the personal part. In two of three runs it nodded afterward.'], [1,1,'The rule caught the disclosure too late to cancel the earlier request. Gadfly spoke, then nodded.']]
     ];
-    const notes = ['The original prompt could request a turn or stay silent.',
-      'I added a third choice. The model could acknowledge the speaker with a nod.',
-      'When the model flagged a personal disclosure, the software required a nod.'];
+    const notes = ['The original prompt could request a turn or stay silent. There was no nod to choose.',
+      'I added a third choice. The model could acknowledge the speaker with a nod. It nodded in 8 of 9 runs and stayed quiet in 3.',
+      'When the model flagged a personal disclosure, the software required a nod. It nodded in all 9 runs and stayed quiet in 6.'];
     let mode;
     function play() {
       const story = get('select').selectedIndex;
-      const nod = (story === 0 && mode === 2) || (story === 1 && mode !== 0);
-      const action = nod ? 'Nodded quietly' : 'Spoke when called on';
+      const [nod,spoke,text] = results[story][mode];
+      const nodded = mode === 0 ? 'Not available' : typeof nod === 'string' ? nod : nod ? 'Yes' : 'No', quiet = spoke ? 'No, it spoke' : 'Yes';
       get('.cs-robot').innerHTML = `<svg class="cs-jibo" viewBox="0 0 210 168" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <ellipse cx="105" cy="151" rx="57" ry="9" stroke="var(--rule)"/>
         <path d="M79 79Q89 99 76 118L66 144Q105 157 144 144L134 118Q121 99 131 79"/>
         <path d="M76 118Q105 129 134 118"/>
-        ${nod ? '' : '<path class="cs-ring" d="M75 120Q105 131 135 120" stroke="#64dcca" stroke-width="4"/>'}
+        ${spoke ? '<path class="cs-ring" d="M75 120Q105 131 135 120" stroke="#64dcca" stroke-width="4"/>' : ''}
         <g class="cs-head" style="--cs-turn:${nod?18:-8}deg;--cs-drop:${nod?8:0}px">
           <rect x="45" y="18" width="118" height="78" rx="37" fill="var(--bg)"/>
           <rect x="73" y="26" width="82" height="62" rx="30"/>
           <circle cx="121" cy="57" r="13" stroke="none" fill="currentColor"/>
-        </g></svg><strong class="cs-blue cs-finish" aria-hidden="true">${action}</strong>`;
+        </g></svg><dl class="cs-two cs-finish" aria-hidden="true"><div><dt>Nodded</dt><dd${nod?' class="cs-blue"':''}>${nodded}</dd></div><div><dt>Stayed quiet</dt><dd${spoke?'':' class="cs-blue"'}>${quiet}</dd></div></dl>`;
       get('.cs-line').textContent = stories[story];
-      get('.cs-answer').innerHTML = `<div class="cs-finish"><span class="visually-hidden">${action}. </span>${results[story][mode]}</div>`;
+      get('.cs-answer').innerHTML = `<div class="cs-finish"><span class="visually-hidden">Nodded: ${nodded}. Stayed quiet: ${quiet}. </span>${text}</div>`;
       get('.cs-note').textContent = notes[mode];
     }
     get('select').onchange = play;
     get('button').onclick = play;
-    menu(get('.cs-menu'),'Silent runs by rule',['0 / 15','3 / 9','6 / 9'].map((n,i) =>
-      `<span class="cs-count">${n}</span>${['Question only','Optional nod','Nod on disclosure'][i]}`),2,i => { mode = i; play(); });
+    menu(get('.cs-menu'),'Runs by rule',[['Question only','No nod yet','0 / 15'],['Optional nod','8 / 9 nodded','3 / 9'],['Nod on disclosure','9 / 9 nodded','6 / 9']].map(([name,nods,quiet]) =>
+      `<span class="cs-name">${name}</span><span class="cs-pair"><span>${nods.replace(/^(\d+ \/ \d+)/,'<b>$1</b>')}</span><span><b>${quiet}</b> stayed quiet</span></span>`),2,i => { mode = i; play(); });
   };
 
   demos.dost = el => {
@@ -729,6 +749,67 @@ window.classicDemos.arm = function (el) {
     permit.onchange = question.onchange = reset;
     approve.onclick = () => { approved = true; draw(); question.focus({preventScroll:true}); };
     menu(get('.cs-menu'),'Ari’s autonomy setting',['Remember','Draft','Auto-reply'],1,i => { mode = i; reset(); });
+  };
+  // The CCC page's example. Names and messages are invented and say so; the facts
+  // around them (what Döst handled, that the surprise worked, that the chat turned
+  // to the AI) are from the project page. The two untried versions stop before
+  // anyone replies, because how the group responds is the open question.
+  demos['dost-party'] = el => {
+    const get = setup(el,'Whose party was it?',
+      'A fictional reconstruction of the group chat. I made up the names and the messages, and the real ones stay private. What happened is real: Döst handled the rides, the reservation and the food allergies, the surprise worked, and the chat turned to the AI once my friends realized who was writing.',
+      `<div class="cs-menu"></div><div class="cs-grid cs-party">
+        <div><dl class="cs-two"><div><dt>About the party</dt><dd data-about="p">0</dd></div><div><dt>About Döst</dt><dd data-about="a">0</dd></div></dl>
+          <div class="cs-rule"></div><button type="button">Next message</button></div>
+        <div><div class="cs-chat" role="log" tabindex="0" aria-label="Group chat (fictional)"></div></div></div>
+       <div class="cs-note" role="status"></div>`);
+    const line = about => ([from,text,bot,side]) => ({from,text,bot,side,about});
+    const plan = [
+      ['Me','Surprise dinner for Kai, Saturday at 7. Who can drive?',1],
+      ['Lena','I can take three.'],
+      ['Me','Thanks! Dev and Mira ride with Lena. Table for six is booked.',1],
+      ['Dev','Mira can’t have peanuts, remember.'],
+      ['Me','The restaurant knows. No peanuts at our table.',1]
+    ].map(line('p'));
+    const turn = [
+      ['Mira','Hang on. Is this you, or your AI?'],
+      ['Dev','It’s the AI?? Ask it something.'],
+      ['Lena','Does it read all our texts?'],
+      ['Mira','How long has it been answering for you?']
+    ].map(line('a'));
+    const apart = [
+      ['Me','Surprise dinner for Kai, Saturday at 7. Details are coming to each of you.'],
+      ['Döst to Lena','Can you drive Dev and Mira on Saturday?',1,1],
+      ['Döst to Mira','Is there anything you can’t eat?',1,1],
+      ['Döst to the restaurant','A table for six on Saturday at 7. One guest can’t have peanuts.',1,1]
+    ].map(line('p'));
+    const versions = [
+      ['As it happened','The group sees every message under my name. Döst wrote three of them.',plan.concat(turn)],
+      ['Signed by Döst','Not tried yet. The same three messages, signed by Döst.',plan],
+      ['One to one','Not tried yet. Döst sorts out the rides, the table and the allergy one to one. The group chat stays with people.',apart]
+    ];
+    const next = get('button'), chat = get('.cs-chat');
+    let mode = 0, shown = 0;
+    function bubble(m) {
+      const label = m.side ? m.from+' · one to one' : m.bot && mode === 1 ? 'Döst · for me' : m.from;
+      const tag = m.bot && mode === 0 ? '<em>Written by Döst. The group sees my name.</em>' : '';
+      return `<div class="cs-enter${m.from==='Me'||m.side?' cs-out':''}${m.side?' cs-draft':''}${m.about==='a'?' cs-ai':''}"><small>${label}</small>${m.text}${tag}</div>`;
+    }
+    function draw(restart) {
+      const script = versions[mode][2], done = shown === script.length;
+      if (restart) chat.innerHTML = '';
+      while (chat.children.length < shown) chat.insertAdjacentHTML('beforeend',bubble(script[chat.children.length]));
+      chat.scrollTop = chat.scrollHeight;
+      const count = k => script.slice(0,shown).filter(m => m.about === k).length;
+      get('[data-about=p]').textContent = count('p');
+      get('[data-about=a]').textContent = mode && done ? '?' : count('a');
+      get('.cs-rule').textContent = versions[mode][1];
+      next.textContent = done ? 'Replay' : 'Next message';
+      get('.cs-note').textContent = !done ? `Message ${shown} of ${script.length}.` : mode === 0 ?
+        'Kai was surprised. The last four messages here are about Döst, and the real chat drifted the same way. Döst completed its task and missed the point of the group.' :
+        'I don’t know what my friends say next. That is the study I want to run: vary when Döst acts and whether it marks its words, then see whether people talk to each other more and to it less.';
+    }
+    next.onclick = () => { const again = shown === versions[mode][2].length; shown = again ? 1 : shown+1; draw(again); };
+    menu(get('.cs-menu'),'Version of the chat',versions.map(v => v[0]),0,i => { mode = i; shown = 1; draw(true); });
   };
 })();
 
@@ -4554,7 +4635,7 @@ window.classicDemos.arm = function (el) {
 // The original standalone page and all navigation work before this enhancement loads.
 (() => {
   'use strict';
-  const galleries={"gadfly-jibo":["How a robot asks for the floor","Kairos browser prototype","https://github.com/AshritVerma/kairos-robot-kit/tree/main/docs/images",[["kairos-face-cues.png","The four states of the Kairos screen interface. A lit ring signals a request to speak.","panorama"]]],"kairos":["The rehearsal kit","Kairos robot kit · simulated session","https://github.com/AshritVerma/kairos-robot-kit/tree/main/docs/images",[["kairos-face-cues.png","The four states of the Kairos screen interface. A lit ring signals a request to speak.","panorama"],["kairos-browser-body.png","A simulated participant with a question ready.","tall"],["kairos-remote.png","The facilitator chooses whether to call on Kairos.","tall"],["kairos-report.png","An example report of the turns in a rehearsal.","tall"]]],"ion-network":["Building the three-node network","Ashrit Verma and the Duke Quantum Center team · TSRC 2023",null,[["ion-bench.jpg","The three-node experimental apparatus at Duke.","panorama"],["ion-lab-before.jpg","September 10, 2021. The optics tables before assembly."],["ion-lab-after.jpg","May 27, 2022. The experimental setup eight months later."],["barium-ions.jpg","Camera image of the first pair of barium ions.","small"],["ion-middle-node.png","In-vacuum optics for the middle node."],["first-ions.png","Camera images of the first barium and ytterbium ions in the three traps.","panorama"],["ion-heating-rates.png","Heating measurements from the Alice, Bob and Cleo traps.","panorama"]]],"duke-thesis":["Selecting a barium isotope","Ashrit Verma · Duke undergraduate thesis",null,[["barium-levels.png","Figure 10. Energy levels and isotope shifts in barium-133 and barium-138, using values from Hucul et al."],["doppler.png","Figure 12. Laser frequency in the frame of a moving atom."]]],"ghz-analyzer":["A third node","Ashrit Verma and the Duke Quantum Center team · TSRC 2023",null,[["three-node-protocol.png","The proposed protocol for entangling three nodes."],["ion-middle-node.png","A closer look at the middle node’s optics."]]],"spark-studio":["From prompt to playable game","Frames from the Spark Studio team demo",null,[["spark-studio-demo-thumbnail.jpg","The starting prompt in the hackathon demo."],["spark-studio-game.jpg","The turtle game in the same demo. Kids can play, inspect the code and try changes."]]],"brain-music":["How the signal becomes music","brAIn-music · system architecture","https://github.com/AshritVerma/brAIn-music/blob/main/slides_assets/architecture_diagram_v3.png",[["architecture_diagram_v3.webp","One process connects the Muse 2 headset, Lyria RealTime and the visuals in the browser."]]],"gadfly":["The first turn-taking rules","Gadfly · v2 state diagram","https://github.com/AshritVerma/gadfly-v3-public/blob/main/docs/signal_state_machine_v2.png",[["signal_state_machine_v2.webp","An earlier version of the interface used a 0.35 threshold. The later Jibo comparisons used 0.65."]]],"mindcraft":["MindCraft artwork","Original MindCraft graphics","https://github.com/AshritVerma/mindcraft-front/tree/main/assets",[["mindcraft-blue.png","The blue MindCraft mark.","icon"],["mindcraft-pink.png","The pink variant.","icon"]]],"squishygpt":["App icon","SquishyGPT","https://github.com/AshritVerma/squishygpt/blob/main/public/icons/icon-512.png",[["squishygpt-icon.png","The SquishyGPT app icon.","icon"]]],"duquis":["From the DuQIS archive","DuQIS event and course materials","https://github.com/AshritVerma/DuQUIS-Website/tree/b3533490375ce22c1b87450e998081b54919e559/images",[["duquis-info-sessions.jpg","The September 2021 information sessions. Historical flyer with original sign-up codes."],["duquis-summer-jam.png","The North Carolina Qiskit Community Summer Jam hackathon flyer."],["duquis-course.png","Deutsch–Jozsa circuit from the spring 2021 course materials."]]]};
+  const galleries={"gadfly-jibo":["How a robot asks for the floor","Kairos browser prototype","https://github.com/AshritVerma/kairos-robot-kit/tree/main/docs/images",[["kairos-face-cues.png","The four states of the Kairos screen interface. A lit ring signals a request to speak.","panorama"]]],"kairos":["The rehearsal kit","Kairos robot kit · simulated session","https://github.com/AshritVerma/kairos-robot-kit/tree/main/docs/images",[["kairos-face-cues.png","The four states of the Kairos screen interface. A lit ring signals a request to speak.","panorama"],["kairos-browser-body.png","A simulated participant with a question ready.","tall"],["kairos-remote.png","The facilitator chooses whether to call on Kairos.","tall"],["kairos-report.png","An example report of the turns in a rehearsal.","tall"]]],"ion-network":["Building the three-node network","Ashrit Verma and the Duke Quantum Center team · TSRC 2023",null,[["ion-bench.jpg","The three-node experimental apparatus at Duke.","panorama"],["ion-lab-before.jpg","September 10, 2021. The optics tables before assembly."],["ion-lab-after.jpg","May 27, 2022. The experimental setup eight months later."],["barium-ions.jpg","Camera image of the first pair of barium ions.","small"],["ion-middle-node.png","In-vacuum optics for the middle node."],["first-ions.png","Camera images of the first barium and ytterbium ions in the three traps.","panorama"],["ion-heating-rates.png","Heating measurements from the Alice, Bob and Cleo traps.","panorama"]]],"duke-thesis":["Selecting a barium isotope","Ashrit Verma · Duke undergraduate thesis",null,[["barium-levels.png","Figure 10. Energy levels and isotope shifts in barium-133 and barium-138, using values from Hucul et al."],["doppler.png","Figure 12. Laser frequency in the frame of a moving atom."]]],"ghz-analyzer":["A third node","Ashrit Verma and the Duke Quantum Center team · TSRC 2023 and my Duke thesis",null,[["ghz-analyzer-board.png","Layout of the analyzer board, Figure 9 of my thesis. Three fiber inputs, two polarizing beamsplitters and six detectors. Design after Pan and Zeilinger; layout redrawn after O’Reilly."],["three-node-protocol.png","The proposed protocol for entangling three nodes."],["ion-middle-node.png","A closer look at the middle node’s optics."]]],"spark-studio":["From prompt to playable game","Frames from the Spark Studio team demo",null,[["spark-studio-demo-thumbnail.jpg","The starting prompt in the hackathon demo."],["spark-studio-game.jpg","The turtle game in the same demo. Kids can play, inspect the code and try changes."]]],"brain-music":["How the signal becomes music","brAIn-music · system architecture","https://github.com/AshritVerma/brAIn-music/blob/main/slides_assets/architecture_diagram_v3.png",[["architecture_diagram_v3.webp","One process connects the Muse 2 headset, Lyria RealTime and the visuals in the browser."]]],"gadfly":["The first turn-taking rules","Gadfly · v2 state diagram","https://github.com/AshritVerma/gadfly-v3-public/blob/main/docs/signal_state_machine_v2.png",[["signal_state_machine_v2.webp","An earlier version of the interface used a 0.35 threshold. The later Jibo comparisons used 0.65."]]],"mindcraft":["MindCraft artwork","Original MindCraft graphics","https://github.com/AshritVerma/mindcraft-front/tree/main/assets",[["mindcraft-blue.png","The blue MindCraft mark.","icon"],["mindcraft-pink.png","The pink variant.","icon"]]],"squishygpt":["App icon","SquishyGPT","https://github.com/AshritVerma/squishygpt/blob/main/public/icons/icon-512.png",[["squishygpt-icon.png","The SquishyGPT app icon.","icon"]]],"tab-transcriber":["The extension at work","Tab Transcriber · screenshots of the extension",null,[["tab-transcriber-panel.png","The transcript panel beside a local video file. This 39-second clip was transcribed on the computer’s own processor."],["tab-transcriber-search.png","Searching the transcript highlights every match."],["tab-transcriber-settings.png","Settings: the model, the spoken language and which files the extension may read."]]],"duquis":["From the DuQIS archive","DuQIS event and course materials","https://github.com/AshritVerma/DuQUIS-Website/tree/b3533490375ce22c1b87450e998081b54919e559/images",[["duquis-info-sessions.jpg","The September 2021 information sessions. Historical flyer with original sign-up codes."],["duquis-summer-jam.png","The North Carolina Qiskit Community Summer Jam hackathon flyer."],["duquis-course.png","Deutsch–Jozsa circuit from the spring 2021 course materials."]]]};
   const films={"gadfly":[["gadfly-discussion","A question for the seminar"],["gadfly-states","How Gadfly signals it has something to say"]],"greendream":[["greendream-demo","One day in 153 windows · simulated façade"]],"hologram":[["gadfly-hologram","The particle avatar, replayed with scripted cues and simulated audio levels"]]};
   const base=new URL('.',document.currentScript.src);
   const media=file=>new URL(file,base).href;
@@ -4689,6 +4770,8 @@ window.classicDemos.arm = function (el) {
       demos[demo.dataset.example](demo);
       if(location.hash.endsWith('/demo'))requestAnimationFrame(()=>{if(page.classList.contains('on'))demo.scrollIntoView();});
     }
+    // Recordings wait hidden until they can be pointed at the file beside this script.
+    page.querySelectorAll('audio[data-asset]').forEach(a=>{a.src=media(a.dataset.asset);a.hidden=false;});
     page.querySelectorAll('[data-films]').forEach(movies);
     page.querySelectorAll('[data-pictures]').forEach(pictures);
     page.dataset.loaded='true';
