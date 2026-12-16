@@ -1130,7 +1130,7 @@ body.page-projects a { color: inherit; }
 /* Project pages: stack, cost and running list of needs */
 .pf-build { margin: 2.5rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
 .pf-build h2 { font-family: var(--mh-display); font-weight: 700; font-size: 1.5rem; margin: 0 0 1rem; }
-.pf-build-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.pf-build-cols { display: grid; grid-template-columns: repeat(var(--pf-build-n, 3), minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 @media (max-width: 48rem) { .pf-build-cols { grid-template-columns: 1fr; } }
 .pf-build-col { background: var(--bg); padding: 1.25rem 1.4rem 1.5rem; }
 .pf-build-col h3 { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); margin: 0 0 0.9rem; }
@@ -2316,12 +2316,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/agent-accessible-software--pf-build-h">
-    <h2 id="projects/agent-accessible-software--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agent-accessible-software--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -2398,12 +2394,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/agent-auth--pf-build-h">
-    <h2 id="projects/agent-auth--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agent-auth--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -2473,12 +2465,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/agent-desktop--pf-build-h">
-    <h2 id="projects/agent-desktop--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agent-desktop--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -2548,12 +2536,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/agent-knowledge-base--pf-build-h">
-    <h2 id="projects/agent-knowledge-base--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agent-knowledge-base--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -2697,7 +2681,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/agent-memory--pf-build-h">
     <h2 id="projects/agent-memory--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>NumPy</li><li>pandas</li><li>SciPy</li><li>Hugging Face Hub</li><li>Jupyter</li><li>LaTeX</li></ul>
@@ -2778,12 +2762,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/agent-representation--pf-build-h">
-    <h2 id="projects/agent-representation--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agent-representation--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -2853,12 +2833,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/agent-search--pf-build-h">
-    <h2 id="projects/agent-search--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agent-search--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -2928,12 +2904,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/agent-stickies--pf-build-h">
-    <h2 id="projects/agent-stickies--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agent-stickies--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3003,12 +2975,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/agents-dashboard--pf-build-h">
-    <h2 id="projects/agents-dashboard--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/agents-dashboard--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3078,12 +3046,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/ai-ap-course--pf-build-h">
-    <h2 id="projects/ai-ap-course--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/ai-ap-course--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3153,12 +3117,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/ai-first-pc--pf-build-h">
-    <h2 id="projects/ai-first-pc--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/ai-first-pc--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3235,12 +3195,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/ai-physicist--pf-build-h">
-    <h2 id="projects/ai-physicist--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/ai-physicist--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3310,12 +3266,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/ai-storybooks--pf-build-h">
-    <h2 id="projects/ai-storybooks--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/ai-storybooks--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3418,16 +3370,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/ai-use-over-time--pf-build-h">
-    <h2 id="projects/ai-use-over-time--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/ai-use-over-time--pf-build-h">What it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>What it needs</h3>
         <ul class="pf-build-needs"><li>One-click sign-up for anyone who uses a chatbot</li><li>Consent flow and data-handling plan</li><li>A way to log how each person uses AI over time</li><li>Repeated check-ins on how AI is affecting them</li><li>Storage and analysis pipeline for longitudinal data</li></ul>
@@ -3500,12 +3444,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/alexa-brain--pf-build-h">
-    <h2 id="projects/alexa-brain--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/alexa-brain--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3586,8 +3526,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/algorithms--pf-build-h">
-    <h2 id="projects/algorithms--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/algorithms--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Java</li></ul>
@@ -3595,10 +3535,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -3668,12 +3604,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/always-on-memory--pf-build-h">
-    <h2 id="projects/always-on-memory--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/always-on-memory--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3759,7 +3691,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/audio-speed--pf-build-h">
     <h2 id="projects/audio-speed--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>JavaScript</li><li>Chrome extension</li></ul>
@@ -3840,12 +3772,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/autonomy-slider--pf-build-h">
-    <h2 id="projects/autonomy-slider--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/autonomy-slider--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -3922,12 +3850,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/biophotons--pf-build-h">
-    <h2 id="projects/biophotons--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/biophotons--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -4006,7 +3930,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/body-aware-home--pf-build-h">
     <h2 id="projects/body-aware-home--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python HVAC controller (built)</li><li>Carrier API</li><li>Govee, Dyson and IQAir reference sensors</li><li>Big Ass Fans</li><li>Philips Hue</li><li>ODK shades via Tuya</li><li>Fingerbot (Carepod humidifier)</li><li>Roborock</li><li>iMessage triggers</li><li>macmesh failover</li><li>Apple HealthKit (planned)</li><li>Whoop API (planned)</li><li>Eight Sleep API (planned)</li><li>Muse EEG via BrainFlow (planned)</li></ul>
@@ -4087,12 +4011,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/brain-electrical-map--pf-build-h">
-    <h2 id="projects/brain-electrical-map--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/brain-electrical-map--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -4206,7 +4126,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/brain-music--pf-build-h">
     <h2 id="projects/brain-music--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>BrainFlow</li><li>Bleak (Bluetooth)</li><li>Google Lyria RealTime</li><li>Three.js shaders</li><li>Docker</li><li>Railway</li></ul>
@@ -4287,12 +4207,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/brain-optimization--pf-build-h">
-    <h2 id="projects/brain-optimization--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/brain-optimization--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -4370,8 +4286,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/brand-gan--pf-build-h">
-    <h2 id="projects/brand-gan--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/brand-gan--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>GANs</li></ul>
@@ -4379,10 +4295,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>GPU compute. Total not tracked.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -4462,8 +4374,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/bughouse--pf-build-h">
-    <h2 id="projects/bughouse--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/bughouse--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>Jupyter</li></ul>
@@ -4471,10 +4383,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -4579,7 +4487,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/callpilot--pf-build-h">
     <h2 id="projects/callpilot--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>FastAPI</li><li>Twilio</li><li>Deepgram</li><li>ElevenLabs</li><li>OpenAI</li><li>Anthropic</li><li>Google Gemini</li><li>Model Context Protocol</li><li>Swift</li></ul>
@@ -4676,7 +4584,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/campus-digest--pf-build-h">
     <h2 id="projects/campus-digest--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python (standard library only)</li><li>Email</li></ul>
@@ -4753,7 +4661,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   <section class="pf-build" aria-labelledby="projects/comet-debug--pf-build-h">
     <h2 id="projects/comet-debug--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Shell</li><li>Comet browser</li></ul>
@@ -4827,19 +4735,11 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/composition-sketchbook--pf-build-h">
-    <h2 id="projects/composition-sketchbook--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/composition-sketchbook--pf-build-h">Stack</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Logic Pro</li></ul>
-      </div>
-      <div class="pf-build-col">
-        <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -4902,12 +4802,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/course-navigator--pf-build-h">
-    <h2 id="projects/course-navigator--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/course-navigator--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -4978,8 +4874,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/cpu--pf-build-h">
-    <h2 id="projects/cpu--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/cpu--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Logisim</li></ul>
@@ -4987,10 +4883,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -5065,16 +4957,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/crowdcraft--pf-build-h">
-    <h2 id="projects/crowdcraft--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/crowdcraft--pf-build-h">What it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>What it needs</h3>
         <ul class="pf-build-needs"><li>Brand partners</li><li>AI-art competition platform</li><li>Participant community</li></ul>
@@ -5226,7 +5110,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/dost--pf-build-h">
     <h2 id="projects/dost--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Bun</li><li>Model Context Protocol</li><li>Swift</li><li>macOS Messages database</li></ul>
@@ -5319,12 +5203,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/drum-daw--pf-build-h">
-    <h2 id="projects/drum-daw--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/drum-daw--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -5494,8 +5374,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/duquis--pf-build-h">
-    <h2 id="projects/duquis--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/duquis--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>HTML</li><li>SCSS</li><li>JavaScript</li></ul>
@@ -5503,10 +5383,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -5589,7 +5465,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/earshot--pf-build-h">
     <h2 id="projects/earshot--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Swift</li><li>CoreAudio</li><li>AppKit</li></ul>
@@ -5670,12 +5546,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/eeg-drums--pf-build-h">
-    <h2 id="projects/eeg-drums--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/eeg-drums--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -5834,7 +5706,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/ff-sidekick--pf-build-h">
     <h2 id="projects/ff-sidekick--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>JavaScript</li><li>HTML</li><li>Python</li><li>Browser extension</li></ul>
@@ -5934,7 +5806,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/fiber--pf-build-h">
     <h2 id="projects/fiber--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>Motorized optics</li></ul>
@@ -6023,12 +5895,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/fifty-years-out--pf-build-h">
-    <h2 id="projects/fifty-years-out--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/fifty-years-out--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -6117,7 +5985,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/file-organizer--pf-build-h">
     <h2 id="projects/file-organizer--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>EmbeddingGemma</li><li>Transformers</li><li>MLX</li><li>scikit-learn</li><li>Streamlit</li><li>FastAPI</li><li>Docker</li></ul>
@@ -6198,12 +6066,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/fold-convert--pf-build-h">
-    <h2 id="projects/fold-convert--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/fold-convert--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -6280,12 +6144,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/frequency-sweep--pf-build-h">
-    <h2 id="projects/frequency-sweep--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/frequency-sweep--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -6455,7 +6315,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/gadfly--pf-build-h">
     <h2 id="projects/gadfly--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Node.js + Express</li><li>React + Vite</li><li>Three.js</li><li>Anthropic API</li><li>OpenAI API</li><li>Python + FastAPI (v2)</li><li>AssemblyAI</li><li>ElevenLabs</li><li>Railway</li><li>Docker</li></ul>
@@ -6597,7 +6457,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/gadfly-jibo--pf-build-h">
     <h2 id="projects/gadfly-jibo--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>WebSockets</li><li>aiohttp</li><li>Gadfly backend</li><li>Jibo robot</li></ul>
@@ -6678,12 +6538,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/gantt-scheduler--pf-build-h">
-    <h2 id="projects/gantt-scheduler--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/gantt-scheduler--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -6764,8 +6620,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/genome--pf-build-h">
-    <h2 id="projects/genome--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/genome--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>Jupyter</li></ul>
@@ -6773,10 +6629,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -6853,7 +6705,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/ghz-analyzer--pf-build-h">
     <h2 id="projects/ghz-analyzer--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Zemax</li><li>Integrated photonics</li></ul>
@@ -6931,8 +6783,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </div>
   
   <section class="pf-build" aria-labelledby="projects/gothic-guardians--pf-build-h">
-    <h2 id="projects/gothic-guardians--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/gothic-guardians--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>C++</li><li>C</li><li>Microcontrollers</li></ul>
@@ -6940,10 +6792,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Hardware parts. Total not tracked.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -7049,7 +6897,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/greendream--pf-build-h">
     <h2 id="projects/greendream--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>pygame</li><li>NumPy</li><li>MediaPipe</li><li>MIT Green Building display</li></ul>
@@ -7155,7 +7003,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/hindsight--pf-build-h">
     <h2 id="projects/hindsight--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>HTML and JavaScript (in-browser demos)</li><li>WebCrypto</li><li>Python</li><li>Whisper large-v3 (local)</li></ul>
@@ -7269,7 +7117,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/hologram--pf-build-h">
     <h2 id="projects/hologram--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Pepper&#39;s ghost display</li><li>Gadfly visuals (Three.js)</li></ul>
@@ -7369,7 +7217,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/home--pf-build-h">
     <h2 id="projects/home--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>Shell</li><li>Carrier API</li><li>Roborock</li><li>MQTT</li></ul>
@@ -7450,12 +7298,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/hybrid-computing--pf-build-h">
-    <h2 id="projects/hybrid-computing--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/hybrid-computing--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -7532,12 +7376,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/hybrid-stimulation--pf-build-h">
-    <h2 id="projects/hybrid-stimulation--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/hybrid-stimulation--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -7628,19 +7468,11 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/idea-attribution--pf-build-h">
-    <h2 id="projects/idea-attribution--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/idea-attribution--pf-build-h">Stack</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Claude plugin</li></ul>
-      </div>
-      <div class="pf-build-col">
-        <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -7773,7 +7605,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/impactbench-ms--pf-build-h">
     <h2 id="projects/impactbench-ms--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>LiteLLM</li><li>PyYAML</li></ul>
@@ -7860,12 +7692,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/in-context-memory--pf-build-h">
-    <h2 id="projects/in-context-memory--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/in-context-memory--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -7942,12 +7770,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/interview-agent--pf-build-h">
-    <h2 id="projects/interview-agent--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/interview-agent--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -8061,7 +7885,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/ion-network--pf-build-h">
     <h2 id="projects/ion-network--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>Jupyter</li><li>Trapped-ion hardware</li><li>Photonic interconnects</li></ul>
@@ -8146,8 +7970,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/iquhack--pf-build-h">
-    <h2 id="projects/iquhack--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/iquhack--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>Jupyter</li></ul>
@@ -8155,10 +7979,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -8235,8 +8055,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/jarvis-v1--pf-build-h">
-    <h2 id="projects/jarvis-v1--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/jarvis-v1--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>OpenClaw</li><li>Mac mini</li><li>Telegram</li><li>iMessage</li><li>Discord</li></ul>
@@ -8244,10 +8064,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Model APIs. Total not tracked yet.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -8429,7 +8245,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/kairos--pf-build-h">
     <h2 id="projects/kairos--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>TypeScript</li><li>Node.js</li><li>Claude (or any OpenAI-compatible server)</li><li>AssemblyAI or Whisper</li><li>ESP32</li><li>ROS 2</li></ul>
@@ -8523,7 +8339,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/lanyard--pf-build-h">
     <h2 id="projects/lanyard--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>pymobiledevice3</li><li>pywebview</li><li>Swift</li></ul>
@@ -8598,8 +8414,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/learning-rules--pf-build-h">
-    <h2 id="projects/learning-rules--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/learning-rules--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>NumPy</li></ul>
@@ -8607,10 +8423,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -8673,12 +8485,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/llm-networking--pf-build-h">
-    <h2 id="projects/llm-networking--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/llm-networking--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -8774,7 +8582,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/macmesh--pf-build-h">
     <h2 id="projects/macmesh--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Bun</li><li>Model Context Protocol</li><li>Python</li></ul>
@@ -8911,19 +8719,11 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/mech-interp--pf-build-h">
-    <h2 id="projects/mech-interp--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/mech-interp--pf-build-h">Cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -8993,12 +8793,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/memory-budget--pf-build-h">
-    <h2 id="projects/memory-budget--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/memory-budget--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9129,7 +8925,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/mindcraft--pf-build-h">
     <h2 id="projects/mindcraft--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>React Native</li><li>Expo</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>AWS S3</li></ul>
@@ -9203,12 +8999,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/multimodal-neural-sensing--pf-build-h">
-    <h2 id="projects/multimodal-neural-sensing--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/multimodal-neural-sensing--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9285,12 +9077,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/multimodal-rsi--pf-build-h">
-    <h2 id="projects/multimodal-rsi--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/multimodal-rsi--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9360,12 +9148,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/mutual-likes--pf-build-h">
-    <h2 id="projects/mutual-likes--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/mutual-likes--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9455,7 +9239,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/netsquid--pf-build-h">
     <h2 id="projects/netsquid--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>NetSquid</li><li>Jupyter</li><li>Sphinx</li></ul>
@@ -9529,12 +9313,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/non-llm-agents--pf-build-h">
-    <h2 id="projects/non-llm-agents--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/non-llm-agents--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9604,12 +9384,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/notes-llm--pf-build-h">
-    <h2 id="projects/notes-llm--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/notes-llm--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9679,12 +9455,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/npc-collaboration--pf-build-h">
-    <h2 id="projects/npc-collaboration--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/npc-collaboration--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9754,12 +9526,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/on-demand-courses--pf-build-h">
-    <h2 id="projects/on-demand-courses--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/on-demand-courses--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9836,12 +9604,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/on-device-first--pf-build-h">
-    <h2 id="projects/on-device-first--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/on-device-first--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -9921,7 +9685,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/orbit--pf-build-h">
     <h2 id="projects/orbit--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Next.js</li><li>Tailwind</li><li>Postgres</li><li>Railway</li></ul>
@@ -10058,12 +9822,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/perception-inversion--pf-build-h">
-    <h2 id="projects/perception-inversion--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/perception-inversion--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -10140,12 +9900,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/persona-or-language--pf-build-h">
-    <h2 id="projects/persona-or-language--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/persona-or-language--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -10222,12 +9978,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/personal-ai-from-birth--pf-build-h">
-    <h2 id="projects/personal-ai-from-birth--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/personal-ai-from-birth--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -10304,12 +10056,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/personal-voice-models--pf-build-h">
-    <h2 id="projects/personal-voice-models--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/personal-voice-models--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -10420,7 +10168,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/prima--pf-build-h">
     <h2 id="projects/prima--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>NumPy</li><li>SciPy</li><li>scikit-image</li><li>Matplotlib</li></ul>
@@ -10501,12 +10249,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/programmable-neural-sensors--pf-build-h">
-    <h2 id="projects/programmable-neural-sensors--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/programmable-neural-sensors--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -10587,8 +10331,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/project-matching--pf-build-h">
-    <h2 id="projects/project-matching--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/project-matching--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Java</li><li>HTML</li><li>SCSS</li></ul>
@@ -10596,10 +10340,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>$0.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -10669,12 +10409,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/proof-of-human--pf-build-h">
-    <h2 id="projects/proof-of-human--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/proof-of-human--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -10744,12 +10480,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/quantum-agent-collective--pf-build-h">
-    <h2 id="projects/quantum-agent-collective--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/quantum-agent-collective--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -10827,19 +10559,11 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/quantum-food-computer--pf-build-h">
-    <h2 id="projects/quantum-food-computer--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/quantum-food-computer--pf-build-h">Stack</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Quantum annealing</li></ul>
-      </div>
-      <div class="pf-build-col">
-        <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -10934,7 +10658,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/rea--pf-build-h">
     <h2 id="projects/rea--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Node.js</li><li>Model Context Protocol</li><li>Ghidra</li><li>Frida</li><li>Python</li><li>Vitest</li></ul>
@@ -11015,12 +10739,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/read-along-pictures--pf-build-h">
-    <h2 id="projects/read-along-pictures--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/read-along-pictures--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -11109,12 +10829,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/relationships-longitudinal--pf-build-h">
-    <h2 id="projects/relationships-longitudinal--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/relationships-longitudinal--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -11191,12 +10907,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/retrofit-board--pf-build-h">
-    <h2 id="projects/retrofit-board--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/retrofit-board--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -11273,12 +10985,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/reverse-hardware--pf-build-h">
-    <h2 id="projects/reverse-hardware--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/reverse-hardware--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -11361,12 +11069,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/robot-caregivers--pf-build-h">
-    <h2 id="projects/robot-caregivers--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/robot-caregivers--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -11437,19 +11141,11 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/rov-zooplankton--pf-build-h">
-    <h2 id="projects/rov-zooplankton--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/rov-zooplankton--pf-build-h">Stack</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>ROV footage</li><li>Image classification</li></ul>
-      </div>
-      <div class="pf-build-col">
-        <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -11541,7 +11237,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/rsi-zoo--pf-build-h">
     <h2 id="projects/rsi-zoo--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>vLLM</li><li>Qwen2.5-14B-Instruct</li><li>Jupyter</li><li>Google Colab</li></ul>
@@ -11647,7 +11343,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/rydberg--pf-build-h">
     <h2 id="projects/rydberg--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>labscript suite</li><li>BLACS</li><li>runmanager</li><li>lyse</li><li>420 nm optics</li></ul>
@@ -11751,7 +11447,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/securefill--pf-build-h">
     <h2 id="projects/securefill--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Swift</li><li>TypeScript</li><li>Model Context Protocol</li><li>1Password</li><li>Touch ID</li><li>Chrome extension</li></ul>
@@ -11832,12 +11528,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/self-rl-preferences--pf-build-h">
-    <h2 id="projects/self-rl-preferences--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/self-rl-preferences--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -11907,12 +11599,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/side-effects-bench--pf-build-h">
-    <h2 id="projects/side-effects-bench--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/side-effects-bench--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -12002,7 +11690,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/sightline--pf-build-h">
     <h2 id="projects/sightline--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Swift</li><li>Objective-C</li><li>macOS display frameworks</li></ul>
@@ -12096,7 +11784,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/site--pf-build-h">
     <h2 id="projects/site--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Markdown</li><li>GitHub Pages</li></ul>
@@ -12177,12 +11865,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/sound-match--pf-build-h">
-    <h2 id="projects/sound-match--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/sound-match--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -12296,7 +11980,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/spark-studio--pf-build-h">
     <h2 id="projects/spark-studio--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Next.js</li><li>React</li><li>Tailwind</li><li>CodeMirror</li><li>Anthropic API</li><li>Postgres</li><li>Sentry</li><li>Playwright</li><li>Railway</li></ul>
@@ -12370,12 +12054,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/speed-to-signal--pf-build-h">
-    <h2 id="projects/speed-to-signal--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/speed-to-signal--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -12464,7 +12144,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/squishygpt--pf-build-h">
     <h2 id="projects/squishygpt--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>TypeScript</li><li>Next.js</li><li>Tailwind</li><li>Anthropic API</li><li>OpenAI API</li><li>Transformers.js</li><li>Postgres</li><li>PWA (Serwist)</li><li>Railway</li></ul>
@@ -12541,7 +12221,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   <section class="pf-build" aria-labelledby="projects/stickies-backup--pf-build-h">
     <h2 id="projects/stickies-backup--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Shell</li><li>macOS</li></ul>
@@ -12633,7 +12313,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/studio-light--pf-build-h">
     <h2 id="projects/studio-light--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Shell</li><li>C</li><li>macOS</li></ul>
@@ -12786,7 +12466,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/tab-transcriber--pf-build-h">
     <h2 id="projects/tab-transcriber--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>JavaScript</li><li>Chrome extension</li><li>Transformers.js</li><li>ONNX Runtime Web</li><li>mp4box</li></ul>
@@ -12860,12 +12540,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   
   <section class="pf-build" aria-labelledby="projects/talk-to-ancestors--pf-build-h">
-    <h2 id="projects/talk-to-ancestors--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/talk-to-ancestors--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -12948,12 +12624,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/text-to-sample--pf-build-h">
-    <h2 id="projects/text-to-sample--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/text-to-sample--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -13045,7 +12717,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
 </div>
   <section class="pf-build" aria-labelledby="projects/text2voice--pf-build-h">
     <h2 id="projects/text2voice--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Python</li><li>librosa</li><li>Pedalboard</li><li>Surge XT</li><li>OSC + MIDI</li><li>CMA-ES</li><li>Logic Pro</li></ul>
@@ -13201,12 +12873,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/token-efficient-agents--pf-build-h">
-    <h2 id="projects/token-efficient-agents--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/token-efficient-agents--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -13279,7 +12947,7 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   
   <section class="pf-build" aria-labelledby="projects/token-sync--pf-build-h">
     <h2 id="projects/token-sync--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <div class="pf-build-cols" style="--pf-build-n: 3">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>Shell</li></ul>
@@ -13360,12 +13028,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/trace-printed-guns--pf-build-h">
-    <h2 id="projects/trace-printed-guns--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/trace-printed-guns--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -13448,12 +13112,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/trustworthy-youth-ai--pf-build-h">
-    <h2 id="projects/trustworthy-youth-ai--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/trustworthy-youth-ai--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -13603,12 +13263,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/ultrasound-nanoparticles--pf-build-h">
-    <h2 id="projects/ultrasound-nanoparticles--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/ultrasound-nanoparticles--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
@@ -13686,8 +13342,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/ur5-poker--pf-build-h">
-    <h2 id="projects/ur5-poker--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
+    <h2 id="projects/ur5-poker--pf-build-h">Stack and cost</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Tech stack</h3>
         <ul class="pf-build-stack"><li>UR5 robot arm</li><li>Computer vision</li><li>Python</li></ul>
@@ -13695,10 +13351,6 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Lab-provided robot.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>What it needs</h3>
-        <p class="pf-build-tbd">To be added.</p>
       </div>
     </div>
   </section>
@@ -13768,16 +13420,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/vet-claims--pf-build-h">
-    <h2 id="projects/vet-claims--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
-      <div class="pf-build-col">
-        <h3>Cost</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/vet-claims--pf-build-h">What it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 1">
       <div class="pf-build-col">
         <h3>What it needs</h3>
         <ul class="pf-build-needs"><li>Vet email parser</li><li>Insurer claim filing</li><li>Tracker for every charge</li></ul>
@@ -13850,12 +13494,8 @@ body:has([id^="blog"]:target) .site-header a[href="#blog"] { color: var(--accent
   </section>
 </div>
   <section class="pf-build" aria-labelledby="projects/when-to-learn--pf-build-h">
-    <h2 id="projects/when-to-learn--pf-build-h">Stack, cost and what it needs</h2>
-    <div class="pf-build-cols">
-      <div class="pf-build-col">
-        <h3>Tech stack</h3>
-        <p class="pf-build-tbd">To be added.</p>
-      </div>
+    <h2 id="projects/when-to-learn--pf-build-h">Cost and what it needs</h2>
+    <div class="pf-build-cols" style="--pf-build-n: 2">
       <div class="pf-build-col">
         <h3>Cost</h3>
         <p>Not built yet.</p>
